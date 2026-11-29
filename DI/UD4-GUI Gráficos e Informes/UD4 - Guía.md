@@ -20,6 +20,14 @@
 - [4 · Impresión de informes](#4--impresión-de-informes)
   - [4.1 Abrir el cuadro de impresión con `window.print()`](#41-abrir-el-cuadro-de-impresión-con-windowprint)
   - [4.2 Adaptar el diseño con `@media print`](#42-adaptar-el-diseño-con-media-print)
+- [5 · Uso de ng2-charts en Angular](#5-uso-de-ng2-charts-en-angular)
+  - [5.1 Instalación](#51-instalación)
+  - [5.2 Configuración global](#52-configuración-global)
+  - [5.3 Uso en un componente](#53-uso-en-un-componente)
+  - [5.4 Tipos de gráfico](#54-tipos-de-gráfico)
+  - [5.5 Propiedades (inputs)](#55-propiedades-inputs)
+  - [5.6 Ejemplo completo: gráfico de barras con Angular Material](#56-ejemplo-completo-gráfico-de-barras-con-angular-material)
+  - [5.7 Eventos](#57-eventos)
 
 ---
 
