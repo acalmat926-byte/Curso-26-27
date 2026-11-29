@@ -1,0 +1,56 @@
+# Actividad 4 - TiendaDAW: web (Apache+PHP) + db (MariaDB)
+
+Vagrant.configure("2") do |config|
+  # Box: Ubuntu 22.04 LTS oficial de Canonical, con Guest Additions (carpetas vboxsf)
+  config.vm.box = "ubuntu/jammy64"
+
+  # R20: /vagrant NO se comparte
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  # R19: carpeta de datos compartida host <-> web <-> db
+  config.vm.synced_folder "./datos", "/datos", create: true
+
+  # ---------------------------------------------------------------
+  # DB (se define primero => R12: arranca antes que web)
+  # ---------------------------------------------------------------
+  config.vm.define "db" do |db|
+    db.vm.hostname = "tienda-db"                                  # R15
+    db.vm.network "private_network", ip: "192.168.56.11"          # R8
+    # R9: sin forwarded_port para MariaDB
+
+    db.vm.provider "virtualbox" do |vb|
+      vb.name   = "act4-db"                                       # R2
+      vb.gui    = false                                           # R2
+      vb.memory = 2048                                            # R1
+      vb.cpus   = 2                                               # R1
+      vb.customize ["modifyvm", :id, "--cpuexecutioncap", "50"]   # R3
+      vb.customize ["modifyvm", :id, "--uartmode1", "disconnected"] # evita el .log en el proyecto
+    end
+
+    db.vm.provision "shell", path: "provision/db.sh"
+  end
+
+  # ---------------------------------------------------------------
+  # WEB
+  # ---------------------------------------------------------------
+  config.vm.define "web", primary: true do |web|
+    web.vm.hostname = "tienda-web"                                # R15
+    web.vm.network "forwarded_port", guest: 80, host: 8080,
+                   host_ip: "127.0.0.1"                           # R7
+    web.vm.network "private_network", ip: "192.168.56.10"         # R8
+
+    # R18 + R21: código editable desde el host, propietario www-data
+    web.vm.synced_folder "./web", "/var/www/app", create: true,
+      owner: "www-data", group: "www-data",
+      mount_options: ["dmode=755", "fmode=644"]
+
+    web.vm.provider "virtualbox" do |vb|
+      vb.name   = "act4-web"
+      vb.gui    = false
+      vb.memory = 1024     # R5: cambiar aquí (p.ej. 2048) y ejecutar `vagrant reload web`
+      vb.cpus   = 1
+    end
+
+    web.vm.provision "shell", path: "provision/web.sh"
+  end
+end
