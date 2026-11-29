@@ -1,11 +1,11 @@
 .informe {
   background: #fff;
   margin-top: 16px;
-  padding: 24px 32px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  padding: 0 32px;
   min-height: 600px;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
 }
 
 .cabecera {
@@ -13,24 +13,44 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: 3px solid #1565c0;
-  padding-bottom: 12px;
+  padding: 24px 0 12px;
 
   .logo { font-size: 22px; font-weight: 700; span { color: #1565c0; } }
-  .titulo { text-align: center; h1 { margin: 0; font-size: 24px; } p { margin: 4px 0 0; color: #555; } }
+  .titulo { text-align: center; }
+  mat-card-title { margin: 0; font-size: 24px; }
+  mat-card-subtitle { margin: 4px 0 0; color: #555; }
   .meta { text-align: right; font-size: 12px; color: #555; p { margin: 2px 0; } }
 }
 
-.filtros { margin: 12px 0; font-size: 13px; background: #eef3fb; padding: 8px 12px; border-radius: 4px; }
+.informe > mat-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+  background: #eef3fb;
+  padding: 8px 12px;
+  border-radius: 4px;
+
+  mat-chip-set { display: inline-flex; }
+}
 
 .cuerpo { flex: 1; }
 
 h2.grupo { font-size: 15px; margin: 20px 0 6px; padding: 4px 8px; background: #e3e8ef; }
 
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 6px 8px; border-bottom: 1px solid #ddd; text-align: left; }
-th { background: #f5f5f5; }
+table { width: 100%; font-size: 13px; }
+.mat-mdc-header-row { background: #f5f5f5; }
+.mat-mdc-header-cell, .mat-mdc-cell, .mat-mdc-footer-cell { padding: 6px 8px; }
+.mat-mdc-footer-row { background: #fafafa; }
+.mat-mdc-footer-cell { font-weight: 600; border-top: 1px solid #999; }
 .num { text-align: right; }
-tfoot td { font-weight: 600; background: #fafafa; border-top: 1px solid #999; }
 
 .totales {
   margin-top: 24px;
@@ -47,7 +67,7 @@ tfoot td { font-weight: 600; background: #fafafa; border-top: 1px solid #999; }
   justify-content: space-between;
   border-top: 1px solid #999;
   margin-top: 24px;
-  padding-top: 8px;
+  padding: 8px 0 16px;
   font-size: 11px;
   color: #666;
 }
@@ -55,4 +75,6 @@ tfoot td { font-weight: 600; background: #fafafa; border-top: 1px solid #999; }
 @media print {
   :host ::ng-deep .no-print { display: none; }
   .informe { box-shadow: none; padding: 0; }
+  .cabecera { padding-top: 0; }
+  .pie { padding-bottom: 0; }
 }

@@ -1,5 +1,24 @@
 # UD4· GUI. Gráficos e Informes.
 
+## Índice
+
+- [1 · Estructura de un informe](#1--estructura-de-un-informe)
+  - [1.1 ¿Qué es un informe?](#11-qué-es-un-informe)
+  - [1.2 Partes de un informe](#12-partes-de-un-informe)
+  - [1.3 Conceptos clave](#13-conceptos-clave)
+  - [1.4 Cómo se diseña un informe antes de programarlo](#14-cómo-se-diseña-un-informe-antes-de-programarlo)
+- [2 · Fuentes de datos](#2--fuentes-de-datos)
+  - [2.1 API REST con `json-server`](#21-api-rest-con-json-server)
+  - [2.2 Servicio con `HttpClient`](#22-servicio-con-httpclient)
+  - [2.3 Fuente CSV](#23-fuente-csv)
+- [3 · Informes básicos con asistentes](#3--informes-básicos-con-asistentes)
+  - [3.1 ¿Qué es un asistente (schematic)?](#31-qué-es-un-asistente-schematic)
+  - [3.2 Qué archivos genera `table`](#32-qué-archivos-genera-table)
+  - [3.3 Anatomía de una tabla de Angular Material](#33-anatomía-de-una-tabla-de-angular-material)
+  - [3.5 Pipes de formato](#35-pipes-de-formato)
+  - [3.6 Flujo de trabajo con el asistente](#36-flujo-de-trabajo-con-el-asistente)
+
+---
 
 # 1 · Estructura de un informe
 
