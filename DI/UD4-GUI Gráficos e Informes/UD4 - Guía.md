@@ -17,6 +17,9 @@
   - [3.3 Anatomía de una tabla de Angular Material](#33-anatomía-de-una-tabla-de-angular-material)
   - [3.5 Pipes de formato](#35-pipes-de-formato)
   - [3.6 Flujo de trabajo con el asistente](#36-flujo-de-trabajo-con-el-asistente)
+- [4 · Impresión de informes](#4--impresión-de-informes)
+  - [4.1 Abrir el cuadro de impresión con `window.print()`](#41-abrir-el-cuadro-de-impresión-con-windowprint)
+  - [4.2 Adaptar el diseño con `@media print`](#42-adaptar-el-diseño-con-media-print)
 
 ---
 
@@ -260,7 +263,7 @@ Dependiendo de la versión del CLI, el nombre de los archivos puede cambiar (`in
 |---|---|
 | `.ts` | Componente: columnas, `MatPaginator`, `MatSort`, datos |
 | `.html` | Plantilla con `<table mat-table>`, columnas y `<mat-paginator>` |
-| `.scss` | Estilos |
+| `.css` | Estilos (si el proyecto está configurado para usar CSS) |
 | `.spec.ts` | Pruebas unitarias |
 | `...-datasource.ts` | `DataSource` con datos falsos, ordenación y paginación manual |
 
@@ -307,3 +310,48 @@ Usar pipes para cambiar el dato a un formato deseado
 6. **Ajustar** columnas, cabeceras y formatos.
 7. **Comprobar** ordenación y paginación.
 ---
+
+# 4 · Impresión de informes
+
+El navegador puede imprimir una página o guardarla como PDF sin instalar una librería adicional. 
+
+## 4.1 Abrir el cuadro de impresión con `window.print()`
+
+`window.print()` es una función del navegador que abre el cuadro de impresión. Desde ahí, la persona puede elegir una impresora o seleccionar **Guardar como PDF**. 
+
+En el componente:
+
+```ts
+imprimir(): void {
+  window.print();
+}
+```
+
+En la plantilla, el botón llama a ese método cuando se pulsa:
+
+```html
+<button class="no-print" (click)="imprimir()">
+  Imprimir / Guardar PDF
+</button>
+```
+
+## 4.2 Adaptar el diseño con `@media print`
+
+La regla `@media print` agrupa estilos que se aplican al imprimir o al abrir la vista previa de impresión. 
+
+Se pueden ocultar controles y quitar elementos decorativos:
+
+```css
+@media print {
+  .no-print {
+    display: none;
+  }
+
+  .informe {
+    box-shadow: none;
+    padding: 0;
+  }
+}
+```
+
+En este ejemplo, el botón no aparece en el papel ni en el PDF, y el informe se imprime sin sombra ni espacio interior adicional. La clase `no-print` puede asignarse a cualquier elemento que no tenga sentido incluir en la copia impresa.

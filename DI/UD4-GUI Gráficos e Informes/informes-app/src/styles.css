@@ -1,12 +1,7 @@
-@use '@angular/material' as mat;
+@import '@angular/material/prebuilt-themes/azure-blue.css';
 
 html {
   color-scheme: light;
-  @include mat.theme((
-    color: mat.$azure-palette,
-    typography: Roboto,
-    density: 0
-  ));
 }
 
 body {

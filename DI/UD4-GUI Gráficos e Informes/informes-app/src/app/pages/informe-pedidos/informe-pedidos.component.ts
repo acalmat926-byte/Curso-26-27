@@ -18,7 +18,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
   standalone: true,
   imports: [DatePipe, MatTableModule, MatPaginatorModule, MatSortModule, MatCardModule],
   templateUrl: './informe-pedidos.component.html',
-  styleUrl: './informe-pedidos.component.scss'
+  styleUrl: './informe-pedidos.component.css'
 })
 export class InformePedidosComponent implements AfterViewInit {
   private api = inject(ApiService);

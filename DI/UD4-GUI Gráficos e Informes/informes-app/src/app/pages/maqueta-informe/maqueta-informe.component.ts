@@ -14,7 +14,7 @@ import { MatTableModule } from '@angular/material/table';
   standalone: true,
   imports: [MatButtonModule, MatCardModule, MatChipsModule, MatTableModule],
   templateUrl: './maqueta-informe.component.html',
-  styleUrl: './maqueta-informe.component.scss'
+  styleUrl: './maqueta-informe.component.css'
 })
 export class MaquetaInformeComponent {
   readonly columnas = ['numero', 'fecha', 'producto', 'cantidad', 'importe'];
