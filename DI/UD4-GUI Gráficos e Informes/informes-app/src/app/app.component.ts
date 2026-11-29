@@ -15,6 +15,7 @@ import { MatButtonModule } from '@angular/material/button';
       <a mat-button routerLink="/informe-pedidos" routerLinkActive="activo">2 · Informe API</a>
       <a mat-button routerLink="/informe-csv" routerLinkActive="activo">3 · Informe CSV</a>
       <a mat-button routerLink="/maqueta" routerLinkActive="activo">4 · Maqueta</a>
+      <a mat-button routerLink="/ventas-categoria" routerLinkActive="activo">5 · Ventas categoría</a>
     </mat-toolbar>
     <router-outlet />
   `,

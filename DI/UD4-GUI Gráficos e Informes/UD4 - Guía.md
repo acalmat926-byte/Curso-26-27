@@ -355,3 +355,167 @@ Se pueden ocultar controles y quitar elementos decorativos:
 ```
 
 En este ejemplo, el botón no aparece en el papel ni en el PDF, y el informe se imprime sin sombra ni espacio interior adicional. La clase `no-print` puede asignarse a cualquier elemento que no tenga sentido incluir en la copia impresa.
+
+
+# 5. Uso de ng2-charts en Angular
+
+`ng2-charts` es la librería que proporciona directivas de Angular para usar [Chart.js](https://www.chartjs.org/).
+
+**Documentación oficial:** https://valor-software.com/ng2-charts/
+
+---
+
+## 5.1. Instalación
+
+La forma recomendada en la documentación es usar los schematics de Angular:
+
+```bash
+ng add ng2-charts
+```
+
+---
+
+## 5.2. Configuración global
+
+Hay que registrar los componentes de Chart.js en `app.config.ts`:
+
+```typescript
+import { ApplicationConfig } from '@angular/core';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideCharts(withDefaultRegisterables()),
+    // ...otros providers
+  ],
+};
+```
+
+---
+
+## 5.3. Uso en un componente
+
+Se importa la directiva `BaseChartDirective` en el componente:
+
+```typescript
+import { Component } from '@angular/core';
+import { BaseChartDirective } from 'ng2-charts';
+
+@Component({
+  selector: 'app-mi-componente',
+  standalone: true,
+  imports: [BaseChartDirective],
+  templateUrl: './mi-componente.html',
+})
+export class MiComponente {}
+```
+
+Existe **una única directiva para todos los tipos de gráfico**: `baseChart`. Se aplica sobre un elemento `<canvas>`.
+
+---
+
+## 5.4. Tipos de gráfico
+
+Chart.js incluye 8 tipos de gráfico por defecto, que se indican con la propiedad `type`:
+
+| Tipo | Descripción | Ejemplo en la documentación |
+|---|---|---|
+| `bar` | Compara valores entre categorías con barras verticales u horizontales. Es útil para ver diferencias y ordenar resultados. | https://valor-software.com/ng2-charts/bar |
+| `line` | Une los valores con líneas para mostrar tendencias o cambios a lo largo del tiempo o de una secuencia ordenada. | https://valor-software.com/ng2-charts/line |
+| `pie` | Representa cada valor como una porción de un círculo para mostrar cómo se reparte un total entre varias categorías. Funciona mejor con pocas categorías. | https://valor-software.com/ng2-charts/pie |
+| `doughnut` | Similar al gráfico circular, muestra las proporciones de un total mediante segmentos en forma de anillo; el centro puede reservarse para información adicional. | https://valor-software.com/ng2-charts/doughnut |
+| `radar` | Sitúa varias métricas en ejes que parten del centro y permite comparar perfiles o características de distintos elementos. | https://valor-software.com/ng2-charts/radar |
+| `polarArea` | Distribuye los valores en sectores circulares de igual ángulo y representa su magnitud con el radio. Permite comparar categorías en una disposición radial. | https://valor-software.com/ng2-charts/polar-area |
+| `bubble` | Representa puntos con coordenadas X e Y, y usa el tamaño de cada burbuja para mostrar una tercera variable numérica. | https://valor-software.com/ng2-charts/bubble |
+| `scatter` | Muestra puntos definidos por pares de valores numéricos X e Y para explorar relaciones, agrupaciones o dispersión entre variables. | https://valor-software.com/ng2-charts/scatter |
+
+---
+
+## 5.5. Propiedades (inputs)
+
+| Propiedad | Tipo | Descripción |
+|---|---|---|
+| `type` | `ChartType` | Tipo de gráfico. Por defecto, `bar`. | 
+| `data` | `ChartData` | Conjunto de datos del gráfico (`labels` + `datasets`). |
+| `options` | `ChartOptions` | Opciones de Chart.js (ejes, leyenda, tooltips, etc.). |
+
+Para ver todas las opciones posibles de `options` hay que consultar la documentación de Chart.js: https://www.chartjs.org/docs/latest/
+
+
+---
+
+## 5.6. Ejemplo completo: gráfico de barras con Angular Material
+
+**Componente (`grafico-ventas.ts`):**
+
+```typescript
+import { Component } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { BaseChartDirective } from 'ng2-charts';
+import { ChartConfiguration } from 'chart.js';
+
+@Component({
+  selector: 'app-grafico-ventas',
+  standalone: true,
+  imports: [MatCardModule, BaseChartDirective],
+  templateUrl: './grafico-ventas.html',
+})
+export class GraficoVentas {
+  datosGrafico: ChartConfiguration<'bar'>['data'] = {
+    labels: ['Ene', 'Feb', 'Mar', 'Abr'],
+    datasets: [
+      { data: [120, 190, 90, 150], label: 'Ventas' },
+    ],
+  };
+
+  opcionesGrafico: ChartConfiguration<'bar'>['options'] = {
+    responsive: true,
+  };
+}
+```
+
+**Plantilla (`grafico-ventas.html`):**
+
+```html
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Ventas mensuales</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <canvas
+      baseChart
+      [type]="'bar'"
+      [data]="datosGrafico"
+      [options]="opcionesGrafico"
+      aria-label="Gráfico de barras con las ventas mensuales"
+      role="img">
+    </canvas>
+  </mat-card-content>
+</mat-card>
+```
+
+> **Accesibilidad:** conviene añadir `role="img"` y un `aria-label` descriptivo al `<canvas>`, ya que los lectores de pantalla no pueden interpretar su contenido.
+
+
+---
+
+## 5.7. Eventos
+
+| Evento | Se dispara cuando... |
+|---|---|
+| `chartClick` | Se hace clic en el gráfico. Devuelve los puntos y etiquetas activos. |
+| `chartHover` | El ratón pasa sobre el gráfico. Devuelve los puntos y etiquetas activos. |
+
+```html
+<canvas baseChart
+  [type]="'bar'"
+  [data]="datosGrafico"
+  (chartClick)="alHacerClic($event)">
+</canvas>
+```
+
+```typescript
+alHacerClic(evento: any) {
+  console.log(evento.active); // elementos seleccionados
+}
+```
