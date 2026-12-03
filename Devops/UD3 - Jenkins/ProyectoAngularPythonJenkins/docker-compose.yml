@@ -1,0 +1,34 @@
+services:
+  jenkins:
+    build: ./infra/jenkins
+    container_name: jenkins
+    ports:
+      - "8080:8080"      # interfaz web de Jenkins
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    depends_on:
+      - srv-python
+      - srv-angular
+
+  srv-python:
+    build: ./infra/srv-python
+    container_name: srv-python
+    ports:
+      - "8000:8000"      # API Flask (gunicorn)
+      - "2221:22"        # SSH (solo para depurar)
+    volumes:
+      - ./keys/id_ed25519.pub:/keys/id_ed25519.pub:ro
+
+  srv-angular:
+    build: ./infra/srv-angular
+    container_name: srv-angular
+    ports:
+      - "8081:80"        # web Angular servida por Nginx
+      - "2222:22"        # SSH (solo para depurar)
+    volumes:
+      - ./keys/id_ed25519.pub:/keys/id_ed25519.pub:ro
+    depends_on:
+      - srv-python
+
+volumes:
+  jenkins_home:

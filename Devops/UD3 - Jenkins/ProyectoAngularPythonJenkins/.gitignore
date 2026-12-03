@@ -1,0 +1,8 @@
+keys/
+venv/
+__pycache__/
+.pytest_cache/
+report.xml
+node_modules/
+dist/
+.angular/

@@ -133,39 +133,50 @@ Existen dos sintaxis: **Declarativa** (recomendada) y **Scripted**.
 
 ```groovy
 pipeline {
+    // Ejecutar el pipeline en cualquier agente disponible
     agent any
 
     stages {
         stage('Checkout') {
             steps {
+                // Descargar en el agente la versión del repositorio asociada al build
                 checkout scm
             }
         }
         stage('Build') {
             steps {
+                // Mostrar un mensaje antes de iniciar la compilación
                 echo 'Compilando...'
+                // Ejecutar la tarea build definida en el Makefile
                 sh 'make build'
             }
         }
         stage('Test') {
             steps {
+                // Mostrar un mensaje antes de ejecutar las pruebas
                 echo 'Ejecutando tests...'
+                // Ejecutar las pruebas definidas en el Makefile
                 sh 'make test'
             }
         }
         stage('Deploy') {
             when {
+                // Ejecutar el despliegue solo en la rama main
                 branch 'main'
             }
             steps {
+                // Aquí se incluirían las órdenes reales de despliegue
                 echo 'Desplegando...'
             }
         }
     }
 
     post {
+        // Acciones que se ejecutan si todas las etapas terminan correctamente
         success { echo '✅ Pipeline completado' }
+        // Acciones que se ejecutan si alguna etapa falla
         failure { echo '❌ El pipeline ha fallado' }
+        // Acciones que se ejecutan siempre: limpia los archivos del workspace
         always  { cleanWs() }
     }
 }
@@ -187,22 +198,29 @@ pipeline {
 
 ```groovy
 pipeline {
+    // Ejecutar el pipeline dentro de una imagen Docker con Node.js
     agent {
         docker { image 'node:20-alpine' }
     }
 
     options {
+        // Cancelar la ejecución si supera 15 minutos
         timeout(time: 15, unit: 'MINUTES')
+        // Conservar solo los 10 builds más recientes
         buildDiscarder(logRotator(numToKeepStr: '10'))
+        // Añadir fecha y hora a las líneas de salida
         timestamps()
     }
 
     parameters {
+        // Permitir seleccionar el entorno al iniciar el build
         choice(name: 'ENTORNO', choices: ['dev', 'staging', 'prod'], description: 'Entorno de despliegue')
+        // Permitir activar o desactivar la ejecución de tests
         booleanParam(name: 'EJECUTAR_TESTS', defaultValue: true, description: '¿Ejecutar tests?')
     }
 
     environment {
+        // Variables disponibles durante todo el pipeline
         APP_NAME = 'mi-app'
         CI = 'true'
     }
@@ -210,34 +228,42 @@ pipeline {
     stages {
         stage('Instalar dependencias') {
             steps {
+                // Instalar exactamente las dependencias del package-lock.json
                 sh 'npm ci'
             }
         }
         stage('Lint') {
             steps {
+                // Comprobar el formato y las reglas de estilo del código
                 sh 'npm run lint'
             }
         }
         stage('Tests') {
+            // Ejecutar esta etapa solo si el parámetro EJECUTAR_TESTS es true
             when { expression { params.EJECUTAR_TESTS } }
             steps {
                 sh 'npm test'
             }
             post {
                 always {
+                    // Recoger los informes XML de las pruebas
                     junit 'reports/**/*.xml'
                 }
             }
         }
         stage('Build') {
             steps {
+                // Crear los archivos finales de la aplicación
                 sh 'npm run build'
+                // Guardar los archivos generados y registrar sus huellas
                 archiveArtifacts artifacts: 'dist/**', fingerprint: true
             }
         }
         stage('Deploy') {
+            // Desplegar solamente si el pipeline corresponde a la rama main
             when { branch 'main' }
             steps {
+                // Mostrar la aplicación y el entorno seleccionados
                 echo "Desplegando ${APP_NAME} en ${params.ENTORNO}"
             }
         }
@@ -268,9 +294,6 @@ stage('Pruebas') {
 4. Branch: `*/main`. Script Path: `Jenkinsfile`.
 5. **Save** → **Build Now**.
 
-### Multibranch Pipeline
-
-Detecta automáticamente ramas y *pull requests* que contengan un `Jenkinsfile` y crea un job por cada una. Ideal para flujos con GitHub.
 
 ---
 
@@ -323,18 +346,19 @@ Tipos habituales:
 
 ```groovy
 pipeline {
+    // Ejecutar el pipeline en cualquier agente disponible
     agent any
-    environment {
-        API_TOKEN = credentials('mi-token-api')
-    }
+
     stages {
-        stage('Login Docker') {
+        stage('Usar credencial') {
             steps {
+                // Obtener usuario y contraseña desde las credenciales de Jenkins, son de tipo Username whit password
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub',
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
+                    // Usar las variables sin escribir la contraseña en el Jenkinsfile
                     sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
                 }
             }
@@ -354,7 +378,7 @@ Los agentes permiten repartir la carga y ejecutar builds en distintos sistemas o
 **Añadir un agente:**
 
 1. **Manage Jenkins** → **Nodes** → **New Node**.
-2. Nombre, tipo *Permanent Agent*.
+2. Nombre, tipo *Permanent Agent*. (En otro servidor disinto al servidor Jenkins)
 3. Configura: directorio remoto, etiquetas (`linux`, `docker`), método de lanzamiento (SSH o JNLP).
 
 **Usar un agente concreto:**
@@ -391,87 +415,3 @@ pipeline {
 | **Configuration as Code (JCasC)** | Configurar Jenkins mediante YAML. |
 
 ---
-
-## 11. Buenas prácticas
-
-- ✅ Guarda el `Jenkinsfile` **en el repositorio** junto al código.
-- ✅ Usa pipelines **declarativos** siempre que sea posible.
-- ✅ Mantén los stages **pequeños y con un propósito claro**.
-- ✅ Ejecuta los builds en **agentes**, no en el controlador.
-- ✅ Usa **Docker** para entornos reproducibles.
-- ✅ Gestiona secretos con el **almacén de credenciales**.
-- ✅ Define `timeout` y `buildDiscarder` para no llenar el disco.
-- ✅ Habilita la **seguridad** (usuarios, roles, CSRF).
-- ✅ Haz **backup** de `JENKINS_HOME` periódicamente.
-- ✅ Mantén Jenkins y los plugins **actualizados**.
-- ✅ Usa **Shared Libraries** para reutilizar código entre pipelines.
-- ❌ Evita `sh` con scripts enormes: muévelos a ficheros del repo.
-- ❌ No instales plugins que no necesites.
-
-### Ejemplo de Shared Library
-
-```groovy
-// vars/buildApp.groovy
-def call(String comando = 'make build') {
-    sh comando
-}
-```
-
-```groovy
-// Jenkinsfile
-@Library('mi-libreria') _
-pipeline {
-    agent any
-    stages {
-        stage('Build') {
-            steps { buildApp() }
-        }
-    }
-}
-```
-
----
-
-## 12. Solución de problemas
-
-| Problema | Posible solución |
-|----------|------------------|
-| No encuentro la contraseña inicial | `docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword` |
-| El webhook no dispara builds | Revisa la URL (`/github-webhook/`), el firewall y *Recent Deliveries* en GitHub. |
-| `docker: command not found` en pipeline | Usa un agente con Docker instalado o monta el socket `/var/run/docker.sock`. |
-| `Permission denied` al ejecutar scripts | `chmod +x script.sh` y súbelo con el permiso al repositorio. |
-| Jenkins va lento | Aumenta memoria (`JAVA_OPTS=-Xmx2g`), reduce builds guardados, usa agentes. |
-| Plugin con errores tras actualizar | Manage Jenkins → Plugins → Installed → *Downgrade*. |
-| Workspace corrupto | Usa `cleanWs()` o borra el workspace desde el job. |
-
-**Reiniciar Jenkins desde el navegador:** `http://localhost:8080/restart`
-
----
-
-## 13. Recursos
-
-- 📘 [Documentación oficial](https://www.jenkins.io/doc/)
-- 📗 [Sintaxis de Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/)
-- 🧩 [Índice de plugins](https://plugins.jenkins.io/)
-- 🐳 [Imagen Docker oficial](https://hub.docker.com/r/jenkins/jenkins)
-- 💬 [Comunidad Jenkins](https://community.jenkins.io/)
-
----
-
-## 🤝 Contribuir
-
-¿Has encontrado un error o quieres añadir contenido? ¡Las contribuciones son bienvenidas!
-
-1. Haz un *fork* del repositorio.
-2. Crea una rama: `git checkout -b mejora/mi-aporte`
-3. Haz commit: `git commit -m "Añade sección X"`
-4. Sube la rama: `git push origin mejora/mi-aporte`
-5. Abre un *Pull Request*.
-
-## 📄 Licencia
-
-Este tutorial se distribuye bajo licencia [MIT](LICENSE).
-
----
-
-⭐ Si te ha resultado útil, ¡dale una estrella al repositorio!

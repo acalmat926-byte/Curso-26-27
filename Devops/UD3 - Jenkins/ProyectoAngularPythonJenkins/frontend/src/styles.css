@@ -1,0 +1,16 @@
+:root {
+  --papel: #f6f7f3;
+  --tinta: #1d2a2e;
+  --apagado: #6b7a7e;
+  --linea: #d8ddd5;
+  --acento: #1f6f5c;
+  --error: #b3392f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
