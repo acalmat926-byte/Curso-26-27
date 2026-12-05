@@ -1,0 +1,113 @@
+[17:49:58.384] [INFO] Initializing Storybook
+[17:49:59.152] [DEBUG] Getting package.json info for C:/Users/Administrador/Documents/Curso-26-27/DI/UD5-GUI. Documentación/informes-app/package.json...
+[17:49:59.152] [INFO] Package manager: npm
+[17:49:59.154] [DEBUG] Getting CLI versions from NPM for storybook...
+[17:49:59.154] [DEBUG] Executing command: npm info storybook version
+[17:49:59.156] [DEBUG] Resolved command variation: npm.cmd
+[17:50:00.598] [INFO] Adding Storybook version 11.0.2 to your project
+[17:50:00.600] [DEBUG] Executing command: npm config get min-release-age --workspaces=false --include-workspace-root
+[17:50:00.602] [DEBUG] Resolved command variation: npm.cmd
+[17:50:01.083] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:01.084] [DEBUG] Project type detected: angular
+[17:50:01.084] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:01.088] [INFO] Storybook has two Angular builder options: Vite and Webpack 5.
+
+We recommend angular-vite (in preview), which is much faster and more modern.
+The webpack-based @storybook/angular remains available for projects that need it.
+[17:50:34.869] [PROMPT] Which builder would you like to use? {"choice":"vite"}
+[17:50:34.869] [INFO] Framework detected: angular-vite
+[17:50:34.870] [DEBUG] Getting installed version for vitest...
+[17:50:34.871] [DEBUG] Executing command: npm ls --json --depth=99
+[17:50:34.873] [DEBUG] Resolved command variation: npm.cmd
+[17:50:36.389] [DEBUG] No installations found for vitest
+[17:50:36.389] [DEBUG] Getting installed version for msw...
+[17:50:36.390] [DEBUG] Executing command: npm ls --json --depth=99
+[17:50:36.392] [DEBUG] Resolved command variation: npm.cmd
+[17:50:37.887] [DEBUG] No installations found for msw
+[17:50:42.251] [PROMPT] New to Storybook? {"choice":true}
+[17:50:42.252] [INFO] Storybook collects completely anonymous usage telemetry. We use it to shape Storybook's roadmap and prioritize features. You can learn more, including how to opt out, at https://storybook.js.org/telemetry
+[17:50:47.205] [PROMPT] Do you want AI features, like skills and prompts, in your Storybook? {"choice":true}
+[17:50:47.212] [INFO] Adding Storybook support to your "informes-app" project
+[17:50:47.219] [DEBUG] Getting dependency version for @angular/core...
+[17:50:47.219] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:47.221] [DEBUG] Getting package.json info for C:/Users/Administrador/Documents/Curso-26-27/DI/UD5-GUI. Documentación/informes-app/package.json...
+[17:50:47.221] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:47.221] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:47.248] [INFO] base-generator-task-start: Generating Storybook configuration
+[17:50:47.248] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:47.249] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:47.249] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:47.254] [DEBUG] Using cached version for storybook...
+[17:50:47.254] [DEBUG] Getting CLI versions from NPM for @storybook/angular-vite...
+[17:50:47.254] [DEBUG] Executing command: npm info @storybook/angular-vite version
+[17:50:47.256] [DEBUG] Resolved command variation: npm.cmd
+[17:50:47.315] [DEBUG] Getting CLI versions from NPM for @storybook/addon-vitest...
+[17:50:47.315] [DEBUG] Executing command: npm info @storybook/addon-vitest version
+[17:50:47.317] [DEBUG] Resolved command variation: npm.cmd
+[17:50:47.460] [DEBUG] Getting CLI versions from NPM for @storybook/addon-a11y...
+[17:50:47.460] [DEBUG] Executing command: npm info @storybook/addon-a11y version
+[17:50:47.466] [DEBUG] Resolved command variation: npm.cmd
+[17:50:47.588] [DEBUG] Getting CLI versions from NPM for @storybook/addon-docs...
+[17:50:47.588] [DEBUG] Executing command: npm info @storybook/addon-docs version
+[17:50:47.593] [DEBUG] Resolved command variation: npm.cmd
+[17:50:49.865] [INFO] base-generator-task: - Configuring main.ts
+[17:50:49.868] [INFO] base-generator-task: - Configuring preview.ts
+[17:50:49.870] [INFO] base-generator-task: - Copying framework templates
+[17:50:49.941] [DEBUG] Executing command: npm config get registry --workspaces=false --include-workspace-root
+[17:50:49.944] [DEBUG] Resolved command variation: npm.cmd
+[17:50:50.788] [INFO] base-generator-task-success: Storybook configuration generated
+[17:50:50.790] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:50.790] [DEBUG] Using cached installed version for vitest...
+[17:50:50.790] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:50.790] [DEBUG] Getting installed version for @vitest/coverage-v8...
+[17:50:50.790] [DEBUG] Executing command: npm ls --json --depth=99
+[17:50:50.792] [DEBUG] Resolved command variation: npm.cmd
+[17:50:52.306] [DEBUG] No installations found for @vitest/coverage-v8
+[17:50:52.306] [DEBUG] Getting installed version for @vitest/coverage-istanbul...
+[17:50:52.307] [DEBUG] Executing command: npm ls --json --depth=99
+[17:50:52.309] [DEBUG] Resolved command variation: npm.cmd
+[17:50:53.776] [DEBUG] No installations found for @vitest/coverage-istanbul
+[17:50:53.777] [INFO] adding-dependencies-task-start: Adding dependencies to package.json
+[17:50:53.778] [INFO] adding-dependencies-task: Adding devDependencies:
+- storybook@^11.0.2
+- @storybook/angular-vite@^11.0.2
+- @chromatic-com/storybook
+- @storybook/addon-vitest@^11.0.2
+- @storybook/addon-a11y@^11.0.2
+- @storybook/addon-docs@^11.0.2
+- @types/node@^22
+- @angular-devkit/build-angular@^19.2.0
+- @angular-devkit/architect@^0.1902.0
+- @angular-devkit/core@^19.2.0
+- @analogjs/vite-plugin-angular@^2.7.3
+- vite
+- vitest
+- @vitest/browser-playwright
+- @vitest/coverage-v8
+- playwright
+[17:50:53.779] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:53.779] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:53.780] [INFO] adding-dependencies-task-success: Dependencies added to package.json
+[17:50:53.782] [INFO] Installing dependencies...
+[17:50:53.783] [INFO] install-dependencies-spinner-start: Installing dependencies...
+[17:50:53.784] [DEBUG] Using cached package.json for C:\Users\Administrador\Documents\Curso-26-27\DI\UD5-GUI. Documentación\informes-app\package.json...
+[17:50:53.784] [DEBUG] Executing command: npm install
+[17:50:53.786] [DEBUG] Resolved command variation: npm.cmd
+[17:51:08.710] [ERROR] Installation of dependencies failed! {"error":"SB_CLI_INIT_0011 (PackageInstallDependencyConflictError): Dependency installation failed because of a version conflict.\n\nCommand failed with exit code 1: npm.cmd install\nnpm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: informes-app@0.0.1\nnpm error Found: @angular-devkit/architect@0.1902.27\nnpm error node_modules/@angular-devkit/architect\nnpm error   dev @angular-devkit/architect@\"^0.1902.0\" from the root project\nnpm error   @angular-devkit/architect@\"0.1902.27\" from @angular-devkit/build-angular@19.2.27\nnpm error   node_modules/@angular-devkit/build-angular\nnpm error     dev @angular-devkit/build-angular@\"^19.2.0\" from the root project\nnpm error     peerOptional @angular-devkit/build-angular@\"^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0\" from @analogjs/vite-plugin-angular@2.9.8\nnpm error     node_modules/@analogjs/vite-plugin-angular\nnpm error       dev @analogjs/vite-plugin-angular@\"^2.7.3\" from the root project\nnpm error       1 more (@storybook/angular-vite)\nnpm error   1 more (@angular/build)\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer @angular-devkit/architect@\">=0.2100.0 < 0.2300.0\" from @storybook/angular-vite@11.0.2\nnpm error node_modules/@storybook/angular-vite\nnpm error   dev @storybook/angular-vite@\"^11.0.2\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error C:\\Users\\Administrador\\AppData\\Local\\npm-cache\\_logs\\2026-12-05T16_50_54_504Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: C:\\Users\\Administrador\\AppData\\Local\\npm-cache\\_logs\\2026-12-05T16_50_54_504Z-debug-0.log\nCommand failed with exit code 1: npm.cmd install\n\nnpm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: informes-app@0.0.1\nnpm error Found: @angular-devkit/architect@0.1902.27\nnpm error node_modules/@angular-devkit/architect\nnpm error   dev @angular-devkit/architect@\"^0.1902.0\" from the root project\nnpm error   @angular-devkit/architect@\"0.1902.27\" from @angular-devkit/build-angular@19.2.27\nnpm error   node_modules/@angular-devkit/build-angular\nnpm error     dev @angular-devkit/build-angular@\"^19.2.0\" from the root project\nnpm error     peerOptional @angular-devkit/build-angular@\"^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0\" from @analogjs/vite-plugin-angular@2.9.8\nnpm error     node_modules/@analogjs/vite-plugin-angular\nnpm error       dev @analogjs/vite-plugin-angular@\"^2.7.3\" from the root project\nnpm error       1 more (@storybook/angular-vite)\nnpm error   1 more (@angular/build)\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer @angular-devkit/architect@\">=0.2100.0 < 0.2300.0\" from @storybook/angular-vite@11.0.2\nnpm error node_modules/@storybook/angular-vite\nnpm error   dev @storybook/angular-vite@\"^11.0.2\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error C:\\Users\\Administrador\\AppData\\Local\\npm-cache\\_logs\\2026-12-05T16_50_54_504Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: C:\\Users\\Administrador\\AppData\\Local\\npm-cache\\_logs\\2026-12-05T16_50_54_504Z-debug-0.log\n    at categorizeExecaError (file:///C:/Users/Administrador/AppData/Local/npm-cache/_npx/0f02c1f637d15309/node_modules/storybook/dist/_node-chunks/chunk-NDKHALHD.js:8879:373)\n    at categorize (file:///C:/Users/Administrador/AppData/Local/npm-cache/_npx/0f02c1f637d15309/node_modules/storybook/dist/_node-chunks/chunk-NDKHALHD.js:8889:31)\n    at file:///C:/Users/Administrador/AppData/Local/npm-cache/_npx/0f02c1f637d15309/node_modules/storybook/dist/_node-chunks/chunk-NDKHALHD.js:8892:61"}
+[17:51:08.710] [ERROR] install-dependencies-spinner-error: Installation of dependencies failed!
+[17:51:08.712] [ERROR] npm error       dev @analogjs/vite-plugin-angular@"^2.7.3" from the root project
+npm error       1 more (@storybook/angular-vite)
+npm error   1 more (@angular/build)
+npm error
+npm error Could not resolve dependency:
+npm error peer @angular-devkit/architect@">=0.2100.0 < 0.2300.0" from @storybook/angular-vite@11.0.2
+npm error node_modules/@storybook/angular-vite
+npm error   dev @storybook/angular-vite@"^11.0.2" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\Administrador\AppData\Local\npm-cache\_logs\2026-12-05T16_50_54_504Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\Administrador\AppData\Local\npm-cache\_logs\2026-12-05T16_50_54_504Z-debug-0.log
+[17:51:16.817] [PROMPT] Would you like to send anonymous crash reports to improve Storybook and fix bugs faster? {"choice":false}

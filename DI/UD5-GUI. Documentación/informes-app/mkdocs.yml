@@ -1,0 +1,14 @@
+site_name: Manual de usuario - NombreDeTuApp
+theme:
+  name: material
+  language: es
+ 
+nav:
+  - Inicio: index.md
+  - Primeros pasos: primeros-pasos.md
+  - Guía de uso:
+    - Gestión de clientes: clientes.md
+    - Gestión de pedidos: pedidos.md
+  - Preguntas frecuentes: faq.md
+  - Solución de problemas: problemas.md
+  - Glosario: glosario.md

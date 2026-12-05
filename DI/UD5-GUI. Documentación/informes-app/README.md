@@ -12,6 +12,9 @@ npm run dev
 
 - Angular: <http://localhost:4200>
 - API: <http://localhost:3000>
+- Documentación: <http://localhost:8080>
+- Manual de usuario: <http://localhost:8000>
+
 
 ## 5.2 Estructura
 

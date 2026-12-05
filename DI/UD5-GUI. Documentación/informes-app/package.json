@@ -7,8 +7,10 @@
     "api": "json-server --watch db.json --port 3000",
     "docs": "compodoc -p tsconfig.doc.json",
     "docs:serve": "compodoc -p tsconfig.doc.json -s",
-    "dev": "concurrently \"npm run api\" \"npm run start\" \"npm run docs:serve\"",
-    "build": "ng build"
+    "dev": "concurrently \"npm run api\" \"npm run start\" \"npm run docs:serve\" \"mkdocs serve\" \"npm run storybook\"",
+    "build": "ng build",
+    "storybook": "ng run informes-app:storybook",
+    "build-storybook": "ng run informes-app:build-storybook"
   },
   "private": true,
   "dependencies": {
@@ -36,6 +38,22 @@
     "@types/papaparse": "^5.3.14",
     "concurrently": "^9.0.0",
     "json-server": "0.17.4",
-    "typescript": "~5.7.2"
+    "typescript": "~5.7.2",
+    "storybook": "^11.0.2",
+    "@storybook/angular-vite": "^11.0.2",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.0.2",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@types/node": "^22",
+    "@angular-devkit/build-angular": "^19.2.0",
+    "@angular-devkit/architect": "^0.1902.0",
+    "@angular-devkit/core": "^19.2.0",
+    "@analogjs/vite-plugin-angular": "^2.7.3",
+    "vite": "latest",
+    "vitest": "latest",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest"
   }
 }
