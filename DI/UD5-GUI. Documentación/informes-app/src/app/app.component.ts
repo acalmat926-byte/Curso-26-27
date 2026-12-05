@@ -3,6 +3,10 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 
+/**
+ * Componente raíz que muestra la barra de navegación y alojar las vistas
+ * seleccionadas mediante el router de Angular.
+ */
 @Component({
   selector: 'app-root',
   standalone: true,

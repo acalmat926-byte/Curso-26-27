@@ -5,7 +5,9 @@
     "ng": "ng",
     "start": "ng serve",
     "api": "json-server --watch db.json --port 3000",
-    "dev": "concurrently \"npm run api\" \"npm run start\"",
+    "docs": "compodoc -p tsconfig.doc.json",
+    "docs:serve": "compodoc -p tsconfig.doc.json -s",
+    "dev": "concurrently \"npm run api\" \"npm run start\" \"npm run docs:serve\"",
     "build": "ng build"
   },
   "private": true,
@@ -30,6 +32,7 @@
     "@angular/build": "^19.2.0",
     "@angular/cli": "^19.2.0",
     "@angular/compiler-cli": "^19.2.0",
+    "@compodoc/compodoc": "^2.0.0",
     "@types/papaparse": "^5.3.14",
     "concurrently": "^9.0.0",
     "json-server": "0.17.4",

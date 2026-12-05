@@ -21,22 +21,35 @@ import { toSignal } from '@angular/core/rxjs-interop';
   styleUrl: './informe-pedidos.component.css'
 })
 export class InformePedidosComponent implements AfterViewInit {
+  /** Servicio utilizado para obtener los pedidos. */
   private api = inject(ApiService);
 
+  /** Columnas visibles en la tabla de pedidos. */
   displayedColumns = ['id', 'fecha', 'cliente', 'producto', 'cantidad', 'estado'];
+  /** Fuente de datos de Angular Material para la tabla. */
   dataSource = new MatTableDataSource<Pedido>([]);
 
+  /** Componente de paginación enlazado a la tabla. */
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  /** Componente de ordenación enlazado a la tabla. */
   @ViewChild(MatSort) sort!: MatSort;
 
+  /** Pedidos obtenidos desde la API. */
   pedidos  = toSignal(this.api.getPedidos(),  { initialValue: [] });
 
+  /** Actualiza la fuente de datos cuando llegan nuevos pedidos. */
   constructor() {
     effect(() => {
       this.dataSource.data = this.pedidos();
     });
   }
 
+  /**
+   * Vincula paginador y ordenación después de crear la vista.
+   *
+   * @remarks
+   * También configura el acceso a los nombres de cliente y producto.
+   */
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;

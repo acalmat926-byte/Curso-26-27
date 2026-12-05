@@ -4,10 +4,19 @@ import { Observable, map } from 'rxjs';
 import * as Papa from 'papaparse';
 import { VentaCsv } from '../models/models';
 
+/**
+ * Carga y transforma el archivo CSV de ventas en objetos utilizables.
+ */
 @Injectable({ providedIn: 'root' })
 export class CsvService {
+  /** Cliente HTTP utilizado para descargar el archivo CSV. */
   private http = inject(HttpClient);
 
+  /**
+   * Solicita el CSV de ventas y convierte cada fila en una entrada tipada.
+   *
+   * @returns Observable con las ventas obtenidas del archivo CSV.
+   */
   getVentas(): Observable<VentaCsv[]> {
     // El CSV está en public/data/ventas.csv y se sirve como archivo estático
     return this.http.get('data/ventas.csv', { responseType: 'text' }).

@@ -8,6 +8,12 @@ import { routes } from './app.routes';
 
 registerLocaleData(localeEs);
 
+/**
+ * Configuración global de la aplicación Angular.
+ *
+ * @remarks
+ * Registra el router, el cliente HTTP, Chart.js y la configuración regional.
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),

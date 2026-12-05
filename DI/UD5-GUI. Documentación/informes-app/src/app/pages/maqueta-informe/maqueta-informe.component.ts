@@ -17,14 +17,23 @@ import { MatTableModule } from '@angular/material/table';
   styleUrl: './maqueta-informe.component.css'
 })
 export class MaquetaInformeComponent {
+  /** Columnas mostradas en la maqueta del informe. */
   readonly columnas = ['numero', 'fecha', 'producto', 'cantidad', 'importe'];
+  /** Datos ficticios agrupados bajo el nombre Ana. */
   readonly ventasAna = [
     { numero: 1, fecha: '12/01/2026', producto: 'Portátil 15"', cantidad: 1, importe: '799,90 €' },
     { numero: 4, fecha: '10/02/2026', producto: 'Auriculares', cantidad: 1, importe: '45,50 €' }
   ];
+  /** Datos ficticios agrupados bajo el nombre Luis. */
   readonly ventasLuis = [
     { numero: 2, fecha: '15/01/2026', producto: 'Ratón inalámbrico', cantidad: 3, importe: '59,85 €' }
   ];
 
+  /**
+   * Abre el cuadro de impresión del navegador.
+   *
+   * @remarks
+   * El contenido que se imprime depende de los estilos de impresión activos.
+   */
   imprimir() { window.print(); }
 }

@@ -36,10 +36,15 @@ import { CsvService } from '../../services/csv.service';
   
 })
 export class DatosBrutoComponent {
+  /** Servicio utilizado para consultar datos JSON. */
   private api = inject(ApiService);
+  /** Servicio utilizado para cargar el archivo CSV. */
   private csv = inject(CsvService);
 
+  /** Clientes recibidos desde json-server. */
   clientes = toSignal(this.api.getClientes(), { initialValue: [] });
+  /** Pedidos recibidos con sus relaciones expandidas. */
   pedidos  = toSignal(this.api.getPedidos(),  { initialValue: [] });
+  /** Ventas obtenidas del archivo CSV. */
   ventas   = toSignal(this.csv.getVentas(),   { initialValue: [] });
 }

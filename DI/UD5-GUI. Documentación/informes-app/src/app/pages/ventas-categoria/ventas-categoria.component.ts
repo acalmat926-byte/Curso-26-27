@@ -6,6 +6,9 @@ import { MatCardModule } from '@angular/material/card';
 import { BaseChartDirective } from 'ng2-charts';
 import { ApiService } from '../../services/api.service';
 
+/**
+ * Muestra las ventas agrupadas por categoría mediante un gráfico de barras.
+ */
 @Component({
   selector: 'app-ventas-categoria',
   imports: [CurrencyPipe, MatCardModule, BaseChartDirective],
@@ -13,11 +16,12 @@ import { ApiService } from '../../services/api.service';
   styleUrl: './ventas-categoria.component.css'
 })
 export class VentasCategoriaComponent {
+  /** Servicio utilizado para obtener los pedidos. */
   private api = inject(ApiService);
-  // Convierte los pedidos de la API en una señal para recalcular el informe al recibir datos.
+  /** Pedidos recibidos desde la API. */
   pedidos = toSignal(this.api.getPedidos(), { initialValue: [] });
 
-  // Suma el precio por unidad multiplicado por la cantidad de cada pedido.
+  /** Suma las ventas por categoría en un listado ordenado de mayor a menor. */
   ventasPorCategoria = computed(() => {
     const totales = new Map<string, number>();
 
@@ -30,12 +34,11 @@ export class VentasCategoriaComponent {
       totales.set(categoria, (totales.get(categoria) ?? 0) + precio * pedido.cantidad);
     }
 
-    // Ordena de mayor a menor para destacar las categorías con más ventas.
     return Array.from(totales, ([categoria, total]) => ({ categoria, total }))
       .sort((a, b) => b.total - a.total);
   });
 
-  // Prepara las etiquetas y los importes que Chart.js necesita para el gráfico de barras.
+    /** Datos transformados a la estructura esperada por Chart.js. */
   datosGrafico = computed<ChartData<'bar'>>(() => {
     const ventas = this.ventasPorCategoria();
 
@@ -49,8 +52,10 @@ export class VentasCategoriaComponent {
     };
   });
 
+  /** Categoría seleccionada al pulsar una barra del gráfico. */
   ventaSeleccionada = signal<{ categoria: string; total: number } | null>(null);
 
+  /** Opciones visuales y de formato del gráfico de barras. */
   opcionesGrafico: ChartOptions<'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
@@ -81,6 +86,11 @@ export class VentasCategoriaComponent {
     }
   };
 
+  /**
+   * Actualiza la categoría seleccionada según la barra pulsada.
+   *
+   * @param evento Información del elemento activo enviada por Chart.js.
+   */
   alHacerClic(evento: { event?: ChartEvent; active?: object[] }): void {
     const elemento = evento.active?.[0];
 

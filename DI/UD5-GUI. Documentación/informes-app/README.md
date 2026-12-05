@@ -40,7 +40,7 @@ informes-app/
 ## 5.3 Qué se ve en cada ruta
 
 | Ruta | Qué demuestra |
-|---|---|---|
+|---|---|
 | `/maqueta`  | Estructura de informe: cabecera, filtros, agrupaciones con subtotales, totales, pie. Botón de imprimir. |
 | `/datos`  | Datos **en bruto** de la API y del CSV con el pipe `json`. |
 | `/informe-pedidos`  | Tabla Material con datos de la API, ordenación (incluso en campos anidados), paginación y pipe `date`. |

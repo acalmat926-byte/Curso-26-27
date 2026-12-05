@@ -53,7 +53,10 @@ import { CsvService } from '../../services/csv.service';
   styles: [`table { width: 100%; } .num { text-align: right; }`]
 })
 export class InformeCsvComponent {
+  /** Servicio utilizado para obtener las ventas del CSV. */
   private csv = inject(CsvService);
+  /** Definición de las columnas mostradas en la tabla. */
   columnas = ['fecha', 'vendedor', 'categoria', 'unidades', 'importe'];
+  /** Ventas cargadas desde el archivo CSV. */
   ventas = toSignal(this.csv.getVentas(), { initialValue: [] });
 }
