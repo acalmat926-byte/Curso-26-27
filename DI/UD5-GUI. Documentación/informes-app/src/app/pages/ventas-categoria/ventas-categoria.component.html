@@ -1,0 +1,38 @@
+<div class="pagina">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Ventas totales por categoría</mat-card-title>
+      <mat-card-subtitle>Suma del precio por unidad multiplicado por la cantidad de cada pedido</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="grafico">
+        <canvas
+          baseChart
+          [type]="'bar'"
+          [data]="datosGrafico()"
+          [options]="opcionesGrafico"
+          (chartClick)="alHacerClic($event)"
+          aria-label="Gráfico de barras con las ventas totales por categoría"
+          role="img">
+        </canvas>
+      </div>
+
+      @if (ventaSeleccionada(); as venta) {
+        <p class="seleccion" aria-live="polite">
+          Categoría seleccionada: <strong>{{ venta.categoria }}</strong>
+          — {{ venta.total | currency: 'EUR' }}
+        </p>
+      }
+
+      <div class="totales">
+        @for (venta of ventasPorCategoria(); track venta.categoria) {
+          <div class="total">
+            <span>{{ venta.categoria }}</span>
+            <strong>{{ venta.total | currency: 'EUR' }}</strong>
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

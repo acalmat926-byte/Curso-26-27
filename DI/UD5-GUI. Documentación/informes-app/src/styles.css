@@ -1,0 +1,13 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  background: #f4f6f9;
+}
+
+.pagina { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
