@@ -103,7 +103,7 @@ Veremos dos fuentes habituales.
 
 **Paso 1.** Instalar json-server
 ```bash
-npm install -D json-server
+npm install --save-dev json-server@0.17.4
 ```
 
 **Paso 2.** Crear el archivo de base de datos (db.json)
