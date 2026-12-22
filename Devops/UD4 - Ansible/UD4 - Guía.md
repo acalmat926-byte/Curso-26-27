@@ -26,7 +26,7 @@
 
 ---
 
-# Introducción
+# UD4 -  Ansible
 
 Ansible ofrece automatización de código abierto que reduce la complejidad y se ejecuta en cualquier lugar. Usar Ansible permite automatizar prácticamente cualquier tarea.
 
@@ -36,7 +36,7 @@ Ansible ofrece automatización de código abierto que reduce la complejidad y se
 
 - Ansible garantiza que el sistema permanezca en ese estado.
 
-## Casos de uso comunes de Ansible
+## 1. Casos de uso comunes de Ansible
 
 | Caso de uso | Descripción | Ejemplo concreto |
 |---|---|---|
@@ -46,7 +46,7 @@ Ansible ofrece automatización de código abierto que reduce la complejidad y se
 | **Actualizaciones continuas** | Realizar actualizaciones sin tiempo de inactividad | Actualizar un clúster web de dos en dos servidores (`serial: 2`), sacándolos antes del balanceador |
 
 
-## Principios de diseño de Ansible
+## 2. Principios de diseño de Ansible
 
 Como tecnología de automatización, Ansible está diseñado en torno a los siguientes principios:
 
@@ -55,7 +55,7 @@ Como tecnología de automatización, Ansible está diseñado en torno a los sigu
 - **Escalabilidad y flexibilidad:** escale fácil y rápidamente los sistemas que automatiza a través de un diseño modular que admite una amplia gama de sistemas operativos, plataformas en la nube y dispositivos de red.
 - **Idempotencia y previsibilidad:** cuando el sistema está en el estado que describe su libro de estrategias, Ansible no cambia nada, incluso si el libro de estrategias se ejecuta varias veces.
 
-## Componentes principales de Ansible
+## 3. Componentes principales de Ansible
 
 ```mermaid
 flowchart TD
@@ -78,27 +78,12 @@ Como se muestra en la figura anterior, la mayoría de los entornos Ansible tiene
 2. **Inventario:** una lista de nodos administrados organizados lógicamente. Se crea un inventario en el nodo de control para describir las implementaciones de host en Ansible.
 3. **Nodo administrado:** un sistema remoto, o host, que Ansible controla.
 
-## Instalación de Ansible
+## 4. Instalación de Ansible
 
-Desde el nodo de control, Ansible puede administrar un conjunto completo de máquinas de forma remota mediante varios plugin de conexión: 
+Desde el nodo de control, Ansible puede administrar un conjunto completo de máquinas de forma remota mediante varios plugin de conexión (SSH, WinRM, local, docker, proxmox, ...)
 
-| Conexión | Para qué sirve | Valor de `ansible_connection` |
-|---|---|---|
-| **SSH** | Linux, UNIX y macOS. Es la conexión predeterminada | `ssh` |
-| **WinRM** | Windows, mediante PowerShell remoto | `winrm` |
-| **PSRP** | Windows, con el protocolo de PowerShell remoto (alternativa a WinRM) | `psrp` |
-| **Local** | El propio nodo de control, sin conexión de red | `local` |
-| **Docker** | Contenedores, sin instalarles un servidor SSH | `community.docker.docker` |
-| **Kubernetes** | Pods, a través de `kubectl` | `kubernetes.core.kubectl` |
-| **AWS SSM** | Instancias EC2 sin abrir el puerto 22 | `amazon.aws.aws_ssm` |
-| **CLI de red** | Routers y switches (usa SSH por debajo) | `ansible.netcommon.network_cli` |
-| **NETCONF** | Equipos de red con configuración en XML | `ansible.netcommon.netconf` |
-| **API HTTP** | Dispositivos que se gestionan con una API REST | `ansible.netcommon.httpapi` |
-| **Proxmox API** | Crear, clonar, arrancar o borrar VMs y contenedores (módulos `community.proxmox`) | `local` |
-| **Proxmox LXC** | Ejecutar tareas en contenedores mediante `pct`, a través del SSH del host | `community.proxmox.proxmox_pct_remote` |
-| **Proxmox QEMU** | Ejecutar tareas en VMs mediante el agente QEMU | `community.proxmox.proxmox_qemu_api` |
 
-### Requisitos del nodo de control
+### 4.1 Requisitos del nodo de control
 
 **Sistemas compatibles.** Puede usar prácticamente cualquier máquina tipo UNIX con Python instalado:
 
@@ -110,13 +95,13 @@ Desde el nodo de control, Ansible puede administrar un conjunto completo de máq
 
 **Requisitos de Python.** Tener instalado Python 2 (versión 2.7) o Python 3 (versiones 3.5 y posteriores).
 
-### Pasos para la instalación
+### 4.2 Pasos para la instalación
 
 **1. Instalación de Python**
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python-minimal
+sudo apt-get install -y python3 python-is-python3
 ```
 
 **2. Instalación de Ansible**
@@ -135,13 +120,13 @@ python --version
 ansible --version
 ```
 
-## Requisitos de los nodos administrados
+### 4.3. Requisitos de los nodos administrados
 
 1. **No requiere la instalación de Ansible.** Los nodos administrados no necesitan tener Ansible instalado, simplificando la configuración.
 2. **Tener instalado Python 2 (versión 2.7) o Python 3 (versiones 3.5 y posteriores).** El intérprete de Python debe estar localizado en `/usr/bin/python`.
 3. **Una cuenta de usuario que pueda conectarse al nodo mediante SSH.** Esta cuenta permite la comunicación segura entre el nodo de control y los nodos administrados.
 
-## Instalación en nodos administrados
+### 4.4. Instalación en nodos administrados
 
 Los pasos para preparar un nodo administrado son sencillos.
 
@@ -149,65 +134,11 @@ Los pasos para preparar un nodo administrado son sencillos.
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python-minimal
+sudo apt-get install -y python3 python-is-python3
 ```
 
-## Creación de inventarios de Ansible
+## [5. Inventarios](5.%20Inventarios.md)
 
-Un **inventario** es la lista de nodos que Ansible administra, organizados en grupos.
-
-### Estructura básica
-
-- `all`: grupo que contiene todos los hosts.
-- `children`: subgrupos de un grupo.
-- `hosts`: equipos de un grupo.
-- `vars`: variables comunes a un grupo que podremos reutilizar en los playbooks
-
-#TODO
-### Ejemplo
-
-```yaml
-# inventory.yml
-all:
-  children:
-    web:
-      hosts:
-        web01:
-          ansible_host: 192.168.1.11
-        web02:
-          ansible_host: 192.168.1.12
-      vars:
-        ansible_user: admin
-        http_port: 80
-    db:
-      hosts:
-        db01:
-          ansible_host: 192.168.1.21
-          ansible_user: dbadmin
-```
-
-### Comandos útiles
-
-```bash
-# Ver la estructura de grupos
-ansible-inventory -i inventory.yml --graph
-
-# Ver hosts y variables
-ansible-inventory -i inventory.yml --list
-
-# Probar la conexión
-ansible all -i inventory.yml -m ping
-
-# Ejecutar un playbook solo en un grupo
-ansible-playbook -i inventory.yml site.yml --limit web
-```
-
-### Buenas prácticas
-
-- Indenta con espacios, nunca con tabuladores.
-- Usa nombres de grupo descriptivos, sin guiones ni espacios.
-- Cuando haya muchas variables, muévelas a `group_vars/` y `host_vars/`.
-- No subas contraseñas en claro: cífralas con `ansible-vault`.
 
 ## Playbooks
 

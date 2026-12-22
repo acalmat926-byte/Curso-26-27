@@ -1,0 +1,16 @@
+all:
+  children:
+    web:
+      hosts:
+        web01:
+          ansible_host: 192.168.1.11
+        web02:
+          ansible_host: 192.168.1.12
+      vars:
+        ansible_user: admin
+        http_port: 80
+    db:
+      hosts:
+        db01:
+          ansible_host: 192.168.1.21
+          ansible_user: dbadmin
